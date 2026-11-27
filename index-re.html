@@ -3,81 +3,250 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>歴史再現研究所 | HISTORICAL RECONSTRUCTION INSTITUTE</title>
+  <title>歴史再現研究所 | Historical Reconstruction Institute</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans JP", sans-serif; color: #243247; line-height: 1.9; background: #ffffff; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans JP", sans-serif;
+      color: #243247;
+      line-height: 1.9;
+      background: #ffffff;
+    }
+
     a { color: inherit; text-decoration: none; }
 
-    header { padding: 22px 7%; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-bottom: 1px solid #e6ecf2; background: #ffffff; }
-    .brand { font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
-    .brand span { display: block; font-size: 10px; color: #6b7b93; letter-spacing: .12em; font-weight: 400; }
-    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 0; }
-    nav { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 12px; color: #334155; align-items: center; }
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid #e6ecf2;
+      background: #ffffff;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: .06em;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 10px;
+      color: #6b7b93;
+      letter-spacing: .12em;
+      font-weight: 400;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 12px;
+      color: #334155;
+      align-items: center;
+    }
+
     nav a:hover { color: #1b6ca8; }
 
-    .header-search { display: flex; width: min(100%, 340px); gap: 6px; background: #f4f7fa; padding: 6px; border: 1px solid #d5dfe9; border-radius: 4px; }
-    .header-search input { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid #cbd5e1; background: #ffffff; color: #243247; font-size: 12px; border-radius: 2px; }
+    .header-search {
+      display: flex;
+      width: min(100%, 340px);
+      gap: 6px;
+      background: #f4f7fa;
+      padding: 6px;
+      border: 1px solid #d5dfe9;
+      border-radius: 4px;
+    }
+
+    .header-search input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #243247;
+      font-size: 12px;
+      border-radius: 2px;
+    }
+
     .header-search input:focus { outline: 1px solid #1b6ca8; }
-    .header-search button { padding: 6px 14px; border: 0; background: #1b6ca8; color: #ffffff; font-size: 12px; cursor: pointer; border-radius: 2px; font-weight: 600; }
+
+    .header-search button {
+      padding: 6px 14px;
+      border: 0;
+      background: #1b6ca8;
+      color: #ffffff;
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
     .header-search button:hover { background: #155787; }
 
-    .hero { padding: 96px 7% 84px; background: linear-gradient(180deg, #f4f7fa 0%, #ffffff 100%); border-bottom: 1px solid #e6ecf2; }
-    .hero-inner { max-width: 820px; }
+    #system-glitch-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: #000000;
+      color: #00ff66;
+      font-family: "Courier New", Courier, monospace;
+      z-index: 99999;
+      display: none;
+      flex-direction: column;
+      padding: 20px 3%;
+      overflow: hidden;
+      transition: opacity 0.8s ease;
+    }
+
+    #system-glitch-overlay.active {
+      display: flex;
+    }
+
+    .glitch-header {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      border-bottom: 1px solid #00ff66;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      color: #00ff66;
+      opacity: 0.8;
+    }
+
+    .glitch-code-stream {
+      flex: 1;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #00ff66;
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .glitch-code-stream.shaking {
+      animation: textShake 0.05s infinite;
+    }
+
+    @keyframes textShake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 2px); }
+      50% { transform: translate(2px, -2px); }
+      75% { transform: translate(-2px, -2px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    #system-glitch-overlay.error-mode {
+      background: #ffffff !important;
+      color: #111111 !important;
+      justify-content: center;
+      align-items: center;
+      padding: 0 10%;
+    }
+
+    .error-box {
+      display: none;
+      text-align: left;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    #system-glitch-overlay.error-mode .error-box {
+      display: block;
+    }
+
+    #system-glitch-overlay.error-mode .glitch-header,
+    #system-glitch-overlay.error-mode .glitch-code-stream {
+      display: none;
+    }
+
+    .error-code { font-size: 48px; font-weight: 700; color: #dc2626; margin: 0 0 10px; font-family: monospace; }
+    .error-title { font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 16px; }
+    .error-desc { font-size: 13px; color: #64748b; line-height: 1.8; }
+
+    .fade-out {
+      opacity: 0 !important;
+    }
+
+    .hero {
+      padding: 100px 7% 90px;
+      background: linear-gradient(180deg, #f4f7fa 0%, #ffffff 100%);
+    }
+
     .eyebrow { color: #1b6ca8; font-size: 12px; letter-spacing: .16em; font-weight: 600; }
-    h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.3; margin: 14px 0 22px; color: #16202e; }
-    .lead { font-size: 16px; color: #475569; max-width: 660px; margin: 0 0 34px; }
-    .actions { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn-primary { background: #1b6ca8; color: #ffffff; padding: 13px 26px; font-size: 14px; border-radius: 3px; font-weight: 600; }
-    .btn-primary:hover { background: #155787; }
-    .btn-secondary { border: 1px solid #cbd5e1; color: #243247; padding: 13px 24px; font-size: 14px; border-radius: 3px; background: #ffffff; }
-    .btn-secondary:hover { background: #f4f7fa; }
-
-    section { padding: 78px 7%; max-width: 1120px; margin: 0 auto; }
-    .sec-head { margin-bottom: 36px; }
-    .sec-head .eyebrow { display: block; margin-bottom: 6px; }
-    h2 { font-size: 28px; margin: 0; color: #16202e; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .card { border: 1px solid #e6ecf2; padding: 28px; background: #ffffff; }
-    .card .num { font-size: 12px; color: #1b6ca8; font-weight: 700; letter-spacing: .1em; }
-    .card h3 { margin: 8px 0 12px; font-size: 19px; color: #16202e; }
-    .card p { margin: 0; font-size: 14px; color: #475569; }
-
-    .band { background: #f4f7fa; border-top: 1px solid #e6ecf2; border-bottom: 1px solid #e6ecf2; max-width: none; }
-    .band-inner { max-width: 1120px; margin: 0 auto; padding: 78px 7%; }
-    .news-list { border-top: 1px solid #dce4ec; }
-    .news-item { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid #dce4ec; font-size: 14px; }
-    .news-date { color: #64748b; }
-    .news-item a:hover { color: #1b6ca8; text-decoration: underline; }
+    h1 { color: #16202e; font-size: clamp(32px, 5vw, 54px); line-height: 1.5; letter-spacing: .04em; margin: 16px 0 24px; }
+    .hero p { max-width: 680px; color: #475569; }
+    .section { padding: 64px 7%; }
+    .section.alt { background: #f4f7fa; }
+    h2 { color: #16202e; font-size: 24px; margin: 0 0 16px; }
+    h3 { color: #16202e; font-size: 17px; margin-top: 0; }
+    .lead { max-width: 760px; color: #475569; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 28px; }
+    .card { border: 1px solid #e6ecf2; padding: 24px; background: #ffffff; }
+    .card p { font-size: 14px; color: #475569; margin-bottom: 0; }
+    .text-link { display: inline-block; margin-top: 14px; color: #1b6ca8; font-size: 13px; font-weight: 600; }
 
     footer { background: #16202e; color: #94a3b8; font-size: 12px; text-align: center; }
     .footer-main { padding: 34px 7% 24px; }
-    footer .brand { color: #ffffff; }
+    footer .brand { color: #ffffff; cursor: default; }
     footer .brand span { color: #94a3b8; }
     footer p { margin: 12px 0; }
     .fiction-notice { padding: 14px 20px; background: #0f1722; color: #64748b; font-size: 11px; line-height: 1.8; }
 
-    @media (max-width: 820px) {
-      .grid-3 { grid-template-columns: 1fr; }
-      .news-item { grid-template-columns: 1fr; gap: 6px; }
-    }
     @media (max-width: 760px) {
       header { align-items: flex-start; flex-direction: column; }
       .header-right { align-items: flex-start; width: 100%; }
       .header-search { width: 100%; }
+      .hero { padding-top: 64px; padding-bottom: 60px; }
+      .section { padding-top: 46px; padding-bottom: 46px; }
     }
   </style>
 </head>
 <body>
+
+  <div id="system-glitch-overlay">
+    <div class="glitch-header">root@hri-secure-core:~# tail -f /var/log/syslog --pid=4092 --bytes=65536</div>
+    <div class="glitch-code-stream" id="code-stream-box"></div>
+
+    <div class="error-box">
+      <div class="error-code">403</div>
+      <div class="error-title">Access Forbidden</div>
+      <div class="error-desc">
+        お探しのページ、または特権データベースへのアクセス権限が確認できません。<br>
+        セキュリティポリシーに基づき、接続は強制遮断されました。<br><br>
+        <span style="color: #94a3b8; font-family: monospace; font-size: 11px;">[System Redirecting to Secure Internal Database...]</span>
+      </div>
+    </div>
+  </div>
+
   <header>
-    <a class="brand" href="index-re.html">歴史再現研究所<span>HISTORICAL RECONSTRUCTION INSTITUTE</span></a>
+    <a class="brand" href="index.html" id="secret-logo">
+      歴史再現研究所
+      <span>HISTORICAL RECONSTRUCTION INSTITUTE</span>
+    </a>
+
     <div class="header-right">
       <nav>
-        <a href="index-re.html">トップ</a>
-        <a href="about-re.html">研究所について</a>
-        <a href="director-re.html">所長挨拶</a>
-        <a href="research-re.html">研究・技術</a>
-        <a href="achievements-re.html">研究実績</a>
+        <a href="index.html">トップ</a>
+        <a href="about.html">研究所について</a>
+        <a href="director.html">所長挨拶</a>
+        <a href="research.html">研究・技術</a>
+        <a href="achievements.html">研究実績</a>
       </nav>
       <form class="header-search" action="search.html" method="get">
         <input type="search" name="q" placeholder="サイト内検索" aria-label="サイト内検索" required>
@@ -86,72 +255,185 @@
     </div>
   </header>
 
-  <div class="hero">
-    <div class="hero-inner">
-      <span class="eyebrow">HISTORICAL RECONSTRUCTION INSTITUTE</span>
-      <h1>過去の史料と対話モデルから、歴史の意思決定を読み解く。</h1>
-      <p class="lead">歴史再現研究所は、文献資料の分析と人物モデルの構築を通じて、歴史上の出来事や人物の思考プロセスを多角的に研究する機関です。</p>
-      <div class="actions">
-        <a class="btn-primary" href="research-re.html">研究・技術を見る</a>
-        <a class="btn-secondary" href="about-re.html">研究所について</a>
-      </div>
-    </div>
-  </div>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">HISTORICAL RECONSTRUCTION INSTITUTE</div>
+      <h1>歴史を、理解するために。</h1>
+      <p>歴史資料の分析と人工知能技術を組み合わせ、過去を生きた人物の価値観や判断、行動を多角的に検証する。それが、歴史再現研究所の取り組みです。</p>
+      <p>私たちは、史料に残された記録を出発点として、人物像の構築と対話シミュレーションに関する研究を進めています。</p>
+    </section>
 
-  <section>
-    <div class="sec-head">
-      <span class="eyebrow">RESEARCH DOMAINS</span>
+    <section class="section">
+      <h2>研究所について</h2>
+      <p class="lead">歴史上の人物を単なる記録上の存在として捉えるのではなく、その人物が何を重視し、どのように判断したのかを検討する。歴史再現研究所は、そのための研究基盤の構築を目指しています。</p>
+      <a class="text-link" href="about.html">研究所について詳しく見る →</a>
+    </section>
+
+    <section class="section alt">
       <h2>主な研究領域</h2>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <span class="num">01</span>
-        <h3>史料テキスト解析</h3>
-        <p>日記・書簡・記録などの一次史料を構造化し、語彙や文脈の変化から背景にある意図や状況を分析します。</p>
+      <div class="cards">
+        <article class="card">
+          <h3>歴史資料の収集・分析</h3>
+          <p>文献や記録を整理し、人物の言動や時代背景を多角的に分析します。</p>
+        </article>
+        <article class="card">
+          <h3>思念体構築モデル</h3>
+          <p>史料に基づき、人物の価値観や判断傾向を反映したモデルを構築します。</p>
+        </article>
+        <article class="card">
+          <h3>対話シミュレーション</h3>
+          <p>構築したモデルとの対話を通じ、歴史的な判断や応答の傾向を検証します。</p>
+        </article>
       </div>
-      <div class="card">
-        <span class="num">02</span>
-        <h3>人物行動モデル</h3>
-        <p>立場や時代条件、残された記録をもとに思考の枠組みを整理し、判断プロセスの再現可能性を検証します。</p>
-      </div>
-      <div class="card">
-        <span class="num">03</span>
-        <h3>対話シミュレーション</h3>
-        <p>史料に基づく対話モデルを通じ、特定の条件下での応答傾向や仮説の妥当性を比較・検討します。</p>
-      </div>
-    </div>
-  </section>
+      <a class="text-link" href="research.html">研究・技術について詳しく見る →</a>
+    </section>
 
-  <div class="band">
-    <div class="band-inner">
-      <div class="sec-head">
-        <span class="eyebrow">UPDATES</span>
-        <h2>お知らせ・研究記録</h2>
-      </div>
-      <div class="news-list">
-        <div class="news-item">
-          <span class="news-date">2026.05.12</span>
-          <a href="achievements-re.html">戦国期人物モデルに関する基礎検証記録を更新しました。</a>
-        </div>
-        <div class="news-item">
-          <span class="news-date">2026.04.03</span>
-          <a href="research-re.html">史料テキストの構造化と対話検証の手法を公開しました。</a>
-        </div>
-        <div class="news-item">
-          <span class="news-date">2026.02.18</span>
-          <a href="director-re.html">所長挨拶を更新しました。</a>
-        </div>
-      </div>
-    </div>
-  </div>
+    <section class="section">
+      <h2>研究実績</h2>
+      <p class="lead">現在は、戦国時代を中心とした歴史上の人物を対象に、基礎検証用の人物モデルを構築しています。</p>
+      <a class="text-link" href="achievements.html">研究実績を見る →</a>
+    </section>
+
+    <section class="section alt">
+      <h2>研究にあたって</h2>
+      <p class="lead">私たちは、史料から得られる情報と、モデルによる推定を区別して記録することを重視しています。事前の想定と一致しない応答についても、発生条件と内容を記録し、検証の対象とします。</p>
+      <a class="text-link" href="director.html">所長挨拶を読む →</a>
+    </section>
+  </main>
 
   <footer>
     <div class="footer-main">
-      <div class="brand">歴史再現研究所<span>HISTORICAL RECONSTRUCTION INSTITUTE</span></div>
+      <div class="brand">
+        歴史再現研究所
+        <span>HISTORICAL RECONSTRUCTION INSTITUTE</span>
+      </div>
       <p>歴史資料の分析と人物モデルの研究を通じて、新たな理解を目指します。</p>
       <p>© Historical Reconstruction Institute</p>
     </div>
     <div class="fiction-notice">当サイトはフィクションです。掲載されている人物・団体・研究内容は創作であり、実在のものとは関係ありません。</div>
   </footer>
+
+  <script>
+    (function() {
+      let clickCount = 0;
+      let clickTimer = null;
+      const logo = document.getElementById('secret-logo');
+      const overlay = document.getElementById('system-glitch-overlay');
+      const codeStreamBox = document.getElementById('code-stream-box');
+
+      const codeLines = [
+        "[    0.000000] Linux version 6.8.0-45-generic (buildd@lcy02-amd64-049) (gcc (Ubuntu 13.2.0-23ubuntu4) 13.2.0)",
+        "[    0.004122] Command line: BOOT_IMAGE=/boot/vmlinuz-6.8.0-45-generic root=UUID=8f9a2c11-e44b ro quiet splash",
+        "[    0.128490] ACPI: DSDT 0x000000007A3B1000 0x0004FA (v02 ALASKA A MIB     00000001 1.00000001)",
+        "[    0.492011] pci 0000:00:01.0: [10de:1eb8] type 00 class 0x030000 INTx -> GSI 16",
+        "[    1.029481] NET: Registered PF_INET protocol family",
+        "[    1.582910] Initializing USB Mass Storage driver...",
+        "[    2.109482] EXT4-fs (sda2): mounted filesystem with ordered data mode. Quota mode: none.",
+        "Initializing cgroup subsys cpuset",
+        "Initializing cgroup subsys cpu",
+        "Initializing cgroup subsys cpuacct",
+        "Linux security module initialized",
+        "SELinux:  Initializing.",
+        "AppArmor: AppArmor initialized",
+        "audit: initializing netlink socket (disabled)",
+        "ubsc_core: loading module v4.19.2-RELEASE [x86_64]",
+        "kmem_cache_create: tty_line_name (size=32) flags=0x1a cause=OK",
+        "NET: Registered PF_PACKET protocol family",
+        "IP-Config: Complete:",
+        "      device=eth0, addr=192.168.10.45, mask=255.255.255.0, gw=192.168.10.1",
+        "      host=hri-secure-node-01, domain=hri.local, nis-domain=(none)",
+        "ROOT_AUTH: validating cryptographic signature of /dev/sda3... [PASSED]",
+        "SECURITY_AUDIT: UID 0 (root) executed /usr/bin/su with pam_unix(su:session)",
+        "MEM_DUMP: 0x7fff5fbff000 - 0x7fff6ffff000 [RWPP] size=1048576 bytes",
+        "KERNEL: assertion failed at mm/slub.c:452 (kmem_cache_alloc_node)",
+        "WARNING: CPU: 2 PID: 14092 at kernel/sched/core.c:3214",
+        "Modules linked in: xt_conntrack nf_conntrack nf_defrag_ipv4 iptable_filter ip_tables x_tables",
+        "CPU: 2 PID: 14092 Comm: kworker/2:1 Tainted: G        W         6.8.0-45-generic #45",
+        "Hardware name: System Manufacturer System Product Name/PRIME Z690-P D4",
+        "RIP: 0010:native_queued_spin_lock_slowpath+0x18a/0x2b0",
+        "RSP: 0018:ffffb2454278fcf8 EFLAGS: 00000246",
+        "RAX: 0000000000000101 RBX: ffff98124a3b0000 RCX: 0000000000000000",
+        "RDX: 0000000000000001 RSI: ffff98124a3b0000 RDI: ffff98124a3b0040",
+        "RBP: ffffb2454278fd20 R08: 0000000000000001 R09: 0000000000000001",
+        "R10: ffff98110234a000 R11: 0000000000000000 R12: ffff98124a3b0040",
+        "R13: 0000000000000001 R14: 0000000000000000 R15: 0000000000000000",
+        "FS:  0x00007f9a2b1c3740(0000) GS:ffff9818bfc80000(0000) IDT: 0000000000000710",
+        "CR2: 00007f9a2b1c2000 CR3: 000000012a4b8000 CR4: 0000000000750ef0",
+        "PKRU: 00000000",
+        "Call Trace:",
+        " <TASK>",
+        " ? __warn+0x81/0x130",
+        " ? report_bug+0x171/0x1a0",
+        " ? handle_bug+0x3c/0x80",
+        " ? exc_invalid_op+0x17/0x70",
+        " ? asm_exc_invalid_op+0x1a/0x20",
+        " ? native_queued_spin_lock_slowpath+0x18a/0x2b0",
+        " _raw_spin_lock_irqsave+0x3e/0x50",
+        " try_to_wake_up+0x55/0x620",
+        " default_wake_function+0x12/0x20",
+        " autoremove_wake_function+0x16/0x40",
+        " __wake_up_common+0x78/0x140",
+        " __wake_up_common_lock+0x8a/0xc0",
+        " tty_keypress_flush_buffer+0x42/0x70",
+        " n_tty_receive_buf_common+0x312/0xd10",
+        " flush_to_ldisc+0xbc/0x130",
+        " process_one_work+0x1c4/0x3d0",
+        " worker_thread+0x256/0x3a0",
+        " kthread+0xf0/0x120",
+        " ret_from_fork+0x31/0x50",
+        " ret_from_fork_asm+0x1b/0x30",
+        " </TASK>",
+        "---[ end trace 0000000000000000 ]---",
+        "CRITICAL: SEC_CORE_EXCEPTION at 0xDEADBEEFCAFEBABE",
+        "SEGMENTATION FAULT (core dumped) -> /var/core/core.hri_sub_daemon.14092",
+        "OVERRIDE_AUTH_TOKEN: 0x99A8B2C1F4E50011 -> PRIVILEGE_ESCALATION_SUCCESS",
+        "ANOMALY_DETECTION: UNKNOWN_TERMINAL_ACCESS // BYPASSING FIREWALL...",
+        "DISPATCHING_PAYLOAD: /node/sub_db/sec_04/handler.bin [OK]",
+        "SYSTEM_HALT_WARNING: UNABLE TO RECOVER KERNEL HEAP INTEGRITY."
+      ];
+
+      logo.addEventListener('click', function(e) {
+        e.preventDefault();
+        clickCount++;
+
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => {
+          clickCount = 0;
+        }, 1200);
+
+        if (clickCount >= 7) {
+          overlay.classList.add('active');
+          codeStreamBox.classList.add('shaking');
+          
+          codeStreamBox.textContent = "";
+          let idx = 0;
+          const streamInterval = setInterval(() => {
+            if (idx < codeLines.length) {
+              codeStreamBox.textContent += (idx > 0 ? "\n" : "") + codeLines[idx];
+              codeStreamBox.scrollTop = codeStreamBox.scrollHeight;
+              idx++;
+            } else {
+              idx = 0;
+            }
+          }, 15);
+
+          setTimeout(() => {
+            clearInterval(streamInterval);
+            overlay.classList.add('error-mode');
+            
+            setTimeout(() => {
+              overlay.classList.add('fade-out');
+              
+              setTimeout(() => {
+                window.location.href = "index-re.html";
+              }, 800);
+            }, 3000);
+          }, 3500);
+
+          clickCount = 0;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
