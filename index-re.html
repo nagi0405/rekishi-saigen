@@ -98,8 +98,39 @@
     .header-search button:hover { background: #183957; }
 
     .hero {
+      position: relative;
+      overflow: hidden;
       padding: 100px 7% 90px;
-      background: linear-gradient(120deg, #f4f7fb, #fff);
+      background:
+        linear-gradient(180deg, rgba(244, 247, 251, 0.92) 0%, rgba(248, 250, 254, 0) 24%, rgba(248, 250, 254, 0) 76%, rgba(255, 255, 255, 0.92) 100%),
+        linear-gradient(90deg, #f4f7fb 0%, #f8fafe 62%, #ffffff 88%, #ffffff 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      background: none;
+    }
+
+    .hero-media {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 54%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 64%, #000 84%, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 64%, #000 84%, #000 100%);
     }
 
     .eyebrow { color: #56718f; font-size: 12px; letter-spacing: .16em; }
@@ -126,7 +157,24 @@
       header { align-items: flex-start; flex-direction: column; }
       .header-right { align-items: flex-start; width: 100%; }
       .header-search { width: 100%; }
-      .hero { padding-top: 64px; padding-bottom: 60px; }
+      .hero {
+        padding: 64px 7% 60px;
+        background: linear-gradient(120deg, #f4f7fb, #fff);
+      }
+      .hero-content {
+        max-width: 100%;
+        background: none;
+      }
+      .hero-media {
+        position: relative;
+        width: calc(100% + 14%);
+        margin-left: -7%;
+        height: 240px;
+      }
+      .hero-media img {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+      }
       .section { padding-top: 46px; padding-bottom: 46px; }
     }
   </style>
@@ -156,10 +204,15 @@
 
   <main>
     <section class="hero">
-      <div class="eyebrow">HISTORICAL RECONSTRUCTION INSTITUTE</div>
-      <h1>歴史を、理解するために。</h1>
-      <p>歴史資料の分析と人工知能技術を組み合わせ、過去を生きた人物の価値観や判断、行動を多角的に検証する。それが、歴史再現研究所の取り組みです。</p>
-      <p>私たちは、史料に残された記録を出発点として、人物像の構築と対話シミュレーションに関する研究を進めています。</p>
+      <div class="hero-content">
+        <div class="eyebrow">HISTORICAL RECONSTRUCTION INSTITUTE</div>
+        <h1>歴史を、理解するために。</h1>
+        <p>歴史資料の分析と人工知能技術を組み合わせ、過去を生きた人物の価値観や判断、行動を多角的に検証する。それが、歴史再現研究所の取り組みです。</p>
+        <p>私たちは、史料に残された記録を出発点として、人物像の構築と対話シミュレーションに関する研究を進めています。</p>
+      </div>
+      <div class="hero-media">
+        <img src="gaikan.jpg" alt="歴史再現研究所 外観">
+      </div>
     </section>
 
     <section class="section">
