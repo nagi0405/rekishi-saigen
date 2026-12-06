@@ -156,7 +156,10 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 680px;
+      max-width: 560px;
+      padding: 8px 20px 8px 0;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(244, 247, 251, 0.92) 0%, rgba(255, 255, 255, 0.86) 72%, rgba(255, 255, 255, 0) 100%);
     }
 
     .hero-media {
@@ -175,8 +178,8 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 42%, #000 100%);
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 42%, #000 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 30%, #000 46%, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 30%, #000 46%, #000 100%);
     }
 
     .eyebrow { color: #56718f; font-size: 12px; letter-spacing: .16em; }
@@ -203,7 +206,11 @@
       header { align-items: flex-start; flex-direction: column; }
       .header-right { align-items: flex-start; width: 100%; }
       .hero { padding: 64px 7% 0; }
-      .hero-content { padding-bottom: 36px; }
+      .hero-content {
+        max-width: 100%;
+        padding: 0 0 36px;
+        background: none;
+      }
       .hero-media {
         position: relative;
         width: calc(100% + 14%);
