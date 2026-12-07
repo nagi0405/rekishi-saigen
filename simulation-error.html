@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>初期召喚シミュレーションにおける波形未検知・失敗事例集 | 歴史再現研究所 [SECURE_NODE]</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans JP", sans-serif; color: #243247; line-height: 1.9; background: #f8fafc; }
+    a { color: inherit; text-decoration: none; }
+
+    header { padding: 22px 7%; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-bottom: 1px solid #cbd5e1; background: #ffffff; }
+    .brand { font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+    .brand span { display: block; font-size: 10px; color: #0284c7; letter-spacing: .12em; font-weight: 400; }
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 12px; color: #334155; align-items: center; }
+    nav a:hover { color: #0284c7; }
+
+    .header-search { display: flex; width: min(100%, 340px); gap: 6px; background: #f1f5f9; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; }
+    .header-search input { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid #94a3b8; background: #ffffff; color: #0f172a; font-size: 12px; border-radius: 2px; }
+    .header-search input:focus { outline: 1px solid #0284c7; }
+    .header-search button { padding: 6px 14px; border: 0; background: #0284c7; color: white; font-size: 12px; cursor: pointer; border-radius: 2px; font-weight: 600; }
+    .header-search button:hover { background: #0369a1; }
+
+    main { max-width: 920px; margin: 0 auto; padding: 54px 7% 90px; }
+    .eyebrow { color: #0369a1; font-size: 12px; letter-spacing: .16em; font-weight: 600; }
+    h1 { color: #0f172a; font-size: 26px; margin: 8px 0 18px; }
+    .meta { font-size: 12px; color: #64748b; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid #cbd5e1; }
+
+    .doc-body { background: #ffffff; border: 1px solid #cbd5e1; padding: 32px; }
+    .doc-body h2 { font-size: 18px; color: #0f172a; margin: 26px 0 10px; padding-left: 12px; border-left: 3px solid #0284c7; }
+    .doc-body h2:first-child { margin-top: 0; }
+    .doc-body p { margin: 0 0 14px; font-size: 14px; color: #334155; }
+    .doc-body ul { margin: 0 0 16px; padding-left: 20px; font-size: 14px; color: #334155; }
+
+    .log-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px 20px;
+      border: 1px solid #334155;
+      border-left: 4px solid #38bdf8;
+      font-family: monospace;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 18px 0;
+      white-space: pre-wrap;
+    }
+
+    .note-box {
+      background: #f1f5f9;
+      border-left: 3px solid #475569;
+      padding: 16px 20px;
+      margin-top: 22px;
+      font-size: 14px;
+      color: #1e293b;
+    }
+
+    .page-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; font-weight: 600; }
+    .back-link { color: #0284c7; }
+    .back-link:hover { text-decoration: underline; }
+
+    footer { background: #0f172a; color: #94a3b8; font-size: 12px; text-align: center; }
+    .footer-main { padding: 34px 7% 24px; }
+    footer .brand { color: #ffffff; }
+    footer .brand span { color: #38bdf8; }
+    footer p { margin: 12px 0; }
+    .fiction-notice { padding: 14px 20px; background: #020617; color: #64748b; font-size: 11px; line-height: 1.8; }
+
+    @media (max-width: 760px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .header-right { align-items: flex-start; width: 100%; }
+      .header-search { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index-re.html">歴史再現研究所<span>HISTORICAL RECONSTRUCTION INSTITUTE [SECURE_NODE]</span></a>
+    <div class="header-right">
+      <nav>
+        <a href="index-re.html">トップ</a>
+        <a href="about-re.html">研究所について</a>
+        <a href="director-re.html">所長挨拶</a>
+        <a href="research-re.html">研究・技術</a>
+        <a href="achievements-re.html">研究実績</a>
+      </nav>
+      <form class="header-search" action="search.html" method="get" id="site-search-form">
+        <input type="search" name="q" id="search-input" placeholder="内部データベース検索コードを入力…" aria-label="サイト内検索" required>
+        <button type="submit">検索</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">SIMULATION FAILURE LOGS</div>
+    <h1>初期召喚シミュレーションにおける波形未検知・失敗事例集</h1>
+    <div class="meta">保管区分：不完全思念体関連アーカイブ ／ 種別：初期実験ログ・失敗解析記録</div>
+
+    <div class="doc-body">
+      <h2>概要</h2>
+      <p><strong>不完全思念体</strong>の確立に至る前段階として実施された、初期召喚シミュレーションの失敗記録をまとめたもの。数百回におよぶ波形未検知・同期失敗のログと、パラメータを極限まで引き上げて再試行を繰り返した運用経緯が収められている。</p>
+
+      <h2>主な失敗パターン</h2>
+      <ul>
+        <li><strong>波形未検知（NO_WAVEFORM）：</strong>史料パラメータ投入後も思念体としての基底波形が立ち上がらず、無応答のままセッションがタイムアウトする事例。</li>
+        <li><strong>位相差崩壊（PHASE_DRIFT）：</strong>断片的な記憶や語彙のみが瞬間的に立ち上がり、収束前にノイズへ拡散する事例。</li>
+        <li><strong>過負荷停止（THRESHOLD_OVERFLOW）：</strong>目標波形への同調を優先するあまり入力重みを引き上げ続け、ノード側で保護停止が発生した事例。</li>
+      </ul>
+
+      <div class="log-box">[RUN #0142] STATUS=NO_WAVEFORM -> RETRY IMMEDIATELY WITH GAIN=1.45
+[RUN #0289] STATUS=PHASE_DRIFT -> IGNORE WARNING, DO NOT RESET SEED
+[RUN #0417] STATUS=THRESHOLD_OVERFLOW -> MANUAL OVERRIDE APPLIED BY KANZAKI
+[RUN #0538] STATUS=PARTIAL_RESIDUE -> UNSTABLE FRAGMENT DETECTED IN BUFFER</div>
+
+      <div class="note-box">
+        <strong>所見メモ：</strong>安全停止の勧告や冷却待機が複数回記録されているにもかかわらず、神崎は条件微調整と再実行を深夜帯まで継続している。失敗のたびに残存した断片波形の痕跡が、後段の<strong>不完全思念体</strong>問題へとつながっていく。
+      </div>
+    </div>
+
+    <div class="page-actions">
+      <a class="back-link" href="search.html" id="return-to-search">← 検索結果ページへ戻る</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div class="brand">歴史再現研究所<span>HISTORICAL RECONSTRUCTION INSTITUTE</span></div>
+      <p>歴史資料の分析と人物モデルの研究を通じて、新たな理解を目指します。</p>
+      <p>© Historical Reconstruction Institute</p>
+    </div>
+    <div class="fiction-notice">当サイトはフィクションです。掲載されている人物・団体・研究内容は創作であり、実在のものとは関係ありません。</div>
+  </footer>
+
+  <script>
+    (function() {
+      const STORAGE_KEY = 'hri_last_search_query';
+      const form = document.getElementById('site-search-form');
+      const input = document.getElementById('search-input');
+      const returnLink = document.getElementById('return-to-search');
+
+      function restoreQuery() {
+        const saved = sessionStorage.getItem(STORAGE_KEY) || '';
+        if (saved && !input.value) input.value = saved;
+        if (saved) returnLink.href = 'search.html?q=' + encodeURIComponent(saved);
+      }
+      restoreQuery();
+      window.addEventListener('pageshow', restoreQuery);
+      form.addEventListener('submit', function() {
+        const val = input.value.trim();
+        if (val) sessionStorage.setItem(STORAGE_KEY, val);
+      });
+    })();
+  </script>
+</body>
+</html>
