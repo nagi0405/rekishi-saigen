@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI生成テキストにおける擬似歴史データ検知プロトコル | 歴史再現研究所 [SECURE_NODE]</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans JP", sans-serif; color: #243247; line-height: 1.9; background: #f8fafc; }
+    a { color: inherit; text-decoration: none; }
+
+    header { padding: 22px 7%; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-bottom: 1px solid #cbd5e1; background: #ffffff; }
+    .brand { font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+    .brand span { display: block; font-size: 10px; color: #0284c7; letter-spacing: .12em; font-weight: 400; }
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 12px; color: #334155; align-items: center; }
+    nav a:hover { color: #0284c7; }
+
+    .header-search { display: flex; width: min(100%, 340px); gap: 6px; background: #f1f5f9; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; }
+    .header-search input { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid #94a3b8; background: #ffffff; color: #0f172a; font-size: 12px; border-radius: 2px; }
+    .header-search input:focus { outline: 1px solid #0284c7; }
+    .header-search button { padding: 6px 14px; border: 0; background: #0284c7; color: white; font-size: 12px; cursor: pointer; border-radius: 2px; font-weight: 600; }
+    .header-search button:hover { background: #0369a1; }
+
+    main { max-width: 920px; margin: 0 auto; padding: 54px 7% 90px; }
+    .eyebrow { color: #0369a1; font-size: 12px; letter-spacing: .16em; font-weight: 600; }
+    h1 { color: #0f172a; font-size: 26px; margin: 8px 0 18px; }
+    .meta { font-size: 12px; color: #64748b; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid #cbd5e1; }
+
+    .doc-body { background: #ffffff; border: 1px solid #cbd5e1; padding: 32px; }
+    .doc-body h2 { font-size: 18px; color: #0f172a; margin: 24px 0 10px; padding-left: 12px; border-left: 3px solid #0284c7; }
+    .doc-body h2:first-child { margin-top: 0; }
+    .doc-body p { margin: 0 0 14px; font-size: 14px; color: #334155; }
+    .doc-body ul { margin: 0 0 16px; padding-left: 20px; font-size: 14px; color: #334155; }
+
+    .page-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; font-weight: 600; }
+    .back-link { color: #0284c7; }
+    .back-link:hover { text-decoration: underline; }
+
+    footer { background: #0f172a; color: #94a3b8; font-size: 12px; text-align: center; }
+    .footer-main { padding: 34px 7% 24px; }
+    footer .brand { color: #ffffff; }
+    footer .brand span { color: #38bdf8; }
+    footer p { margin: 12px 0; }
+    .fiction-notice { padding: 14px 20px; background: #020617; color: #64748b; font-size: 11px; line-height: 1.8; }
+
+    @media (max-width: 760px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .header-right { align-items: flex-start; width: 100%; }
+      .header-search { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index-re.html">歴史再現研究所<span>HISTORICAL RECONSTRUCTION INSTITUTE [SECURE_NODE]</span></a>
+    <div class="header-right">
+      <nav>
+        <a href="index-re.html">トップ</a>
+        <a href="about-re.html">研究所について</a>
+        <a href="director-re.html">所長挨拶</a>
+        <a href="research-re.html">研究・技術</a>
+        <a href="achievements-re.html">研究実績</a>
+      </nav>
+      <form class="header-search" action="search.html" method="get" id="site-search-form">
+        <input type="search" name="q" id="search-input" placeholder="内部データベース検索コードを入力…" aria-label="サイト内検索" required>
+        <button type="submit">検索</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">ARCHIVE // DETECTION PROTOCOL</div>
+    <h1>AI生成テキストにおける擬似歴史データ検知プロトコル</h1>
+    <div class="meta">保管区分：神崎史郎関連アーカイブ ／ 種別：技術検証資料</div>
+
+    <div class="doc-body">
+      <h2>検証目的</h2>
+      <p>生成モデルが出力する歴史的記述・対話テキストの中から、史料に根拠のない創作事実（擬似歴史データ）や、時代背景・人物像から逸脱した不自然な言動を自動検出・修正するための技術検証手順をまとめる。</p>
+
+      <h2>主な検知対象パターン</h2>
+      <ul>
+        <li><strong>時系列・因果の不整合：</strong>未発生の事象や没後の出来事への言及、時代制約を無視した制度・物品の登場。</li>
+        <li><strong>史料非準拠の固有言明：</strong>一次史料・記録と矛盾する発言や、出典不明の断定表現。</li>
+        <li><strong>言動・文体の不自然さ：</strong>設定された人物プロファイルや時代文体から大きく乖離する表現・自己言及的違和感。</li>
+      </ul>
+
+      <h2>検出および修正フロー</h2>
+      <p>出力テキストを構文・固有表現・年代照合の各モジュールに通し、整合スコアが基準を下回った箇所にフラグを付与する。軽微な表記揺れや時代表現のズレは自動補正ルールで修正し、高リスクな逸脱や未定義の異常応答は隔離ログへ記録して精査対象とする。</p>
+    </div>
+
+    <div class="page-actions">
+      <a class="back-link" href="record-kanzaki.html">← 神崎史郎のページへ戻る</a>
+      <a class="back-link" href="search.html" id="return-to-search">検索結果ページへ戻る</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div class="brand">歴史再現研究所<span>HISTORICAL RECONSTRUCTION INSTITUTE</span></div>
+      <p>歴史資料の分析と人物モデルの研究を通じて、新たな理解を目指します。</p>
+      <p>© Historical Reconstruction Institute</p>
+    </div>
+    <div class="fiction-notice">当サイトはフィクションです。掲載されている人物・団体・研究内容は創作であり、実在のものとは関係ありません。</div>
+  </footer>
+
+  <script>
+    (function() {
+      const STORAGE_KEY = 'hri_last_search_query';
+      const form = document.getElementById('site-search-form');
+      const input = document.getElementById('search-input');
+      const returnLink = document.getElementById('return-to-search');
+
+      function restoreQuery() {
+        const saved = sessionStorage.getItem(STORAGE_KEY) || '';
+        if (saved && !input.value) input.value = saved;
+        if (saved) returnLink.href = 'search.html?q=' + encodeURIComponent(saved);
+      }
+      restoreQuery();
+      window.addEventListener('pageshow', restoreQuery);
+      form.addEventListener('submit', function() {
+        const val = input.value.trim();
+        if (val) sessionStorage.setItem(STORAGE_KEY, val);
+      });
+    })();
+  </script>
+</body>
+</html>
