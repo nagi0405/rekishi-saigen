@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>隠しテキストファイル「HELP」｜歴史再現研究所</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6f9;
+      color: #263449;
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN",
+        Meiryo, sans-serif;
+      line-height: 1.9;
+    }
+
+    header {
+      background: #172b49;
+      color: white;
+      padding: 22px 7%;
+    }
+
+    .site-name {
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+    }
+
+    .site-subtitle {
+      font-size: 11px;
+      color: #c6d1e0;
+      letter-spacing: 0.12em;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 38px auto;
+      padding: 0 20px;
+    }
+
+    .document {
+      background: #fff;
+      border: 1px solid #d5dce5;
+      padding: 34px;
+      box-shadow: 0 4px 18px rgba(20, 40, 70, 0.05);
+    }
+
+    .document-label {
+      color: #60738d;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+    }
+
+    h1 {
+      font-size: 25px;
+      color: #172b49;
+      border-bottom: 2px solid #172b49;
+      padding-bottom: 13px;
+      margin-top: 8px;
+    }
+
+    h2 {
+      font-size: 16px;
+      color: #172b49;
+      border-left: 4px solid #526d91;
+      padding-left: 12px;
+      margin-top: 32px;
+    }
+
+    .warning-banner {
+      background: #fdf3f2;
+      border: 1px solid #e0b4b4;
+      border-left: 4px solid #9e2a2b;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 13.5px;
+      color: #5c1a1b;
+    }
+
+    .memo-entry {
+      background: #f9fbfd;
+      border: 1px solid #dce2e9;
+      padding: 18px 20px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .memo-entry p {
+      margin: 0 0 12px;
+    }
+
+    .memo-entry p:last-child {
+      margin-bottom: 0;
+    }
+
+    .next-log-box {
+      margin-top: 26px;
+      padding: 16px 18px;
+      background: #f4f7fb;
+      border: 1px solid #cfd9e6;
+      font-size: 13.5px;
+    }
+
+    .next-log-box a {
+      color: #172b49;
+      font-weight: bold;
+      text-decoration: none;
+      border-bottom: 1px solid #172b49;
+    }
+
+    .next-log-box a:hover {
+      opacity: 0.7;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 28px;
+      color: #284b78;
+      text-decoration: none;
+      font-size: 13px;
+      border-bottom: 1px solid #284b78;
+    }
+
+    .back-link:hover {
+      opacity: 0.7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #7c8999;
+      font-size: 11px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 48, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+
+    .modal-box {
+      background: #fff;
+      border: 1px solid #c5cfd9;
+      border-top: 5px solid #9e2a2b;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px 26px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: #9e2a2b;
+      margin-bottom: 12px;
+    }
+
+    .modal-text {
+      font-size: 13.5px;
+      color: #263449;
+      margin-bottom: 22px;
+      line-height: 1.8;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .modal-btn-cancel {
+      padding: 9px 16px;
+      font-size: 13px;
+      background: #edf1f6;
+      color: #263449;
+      border: 1px solid #c5cfd9;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .modal-btn-confirm {
+      padding: 9px 18px;
+      font-size: 13px;
+      background: #172b49;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .modal-btn-confirm:hover {
+      opacity: 0.88;
+    }
+
+    .hidden-content {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .document {
+        padding: 22px 17px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="modal-overlay" id="warningModal">
+    <div class="modal-box">
+      <div class="modal-title">【警告】非公開保護領域へのアクセス検知</div>
+      <div class="modal-text">
+        このファイルはシステム上の非公開保護フォルダに隔離された緊急記録です。<br>
+        閲覧および操作を続行した場合、アクセス履歴が記録され、関連する最終実行ログが参照可能になります。<br>
+        本当に内容を開示しますか？
+      </div>
+      <div class="modal-actions">
+        <a class="modal-btn-cancel" href="search.html"
+           onclick="const q = new URLSearchParams(window.location.search).get('fromSearch'); if (q !== null) { window.location.href = 'search.html?q=' + encodeURIComponent(q); return false; }">
+          戻る
+        </a>
+        <button type="button" class="modal-btn-confirm" id="confirmBtn">
+          警告を確認して閲覧する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="site-name">歴史再現研究所</div>
+    <div class="site-subtitle">
+      HISTORY RECONSTRUCTION INSTITUTE
+    </div>
+  </header>
+
+  <main>
+    <article class="document hidden-content" id="documentContent">
+
+      <div class="document-label">
+        RESTRICTED EMERGENCY MEMO // HELP.TXT
+      </div>
+
+      <h1>隠しテキストファイル「HELP」</h1>
+
+      <div class="warning-banner">
+        警告：本記録は非公開システム領域から検出された緊急調査メモです。取り扱いには十分注意してください。
+      </div>
+
+      <h2>1. 緊急調査メモ（監禁直前記録）</h2>
+
+      <div class="memo-entry">
+        <p>
+          もし誰かがこのファイルを見つけてくれたなら、どうか最後まで読んでほしい。
+          この研究所はAI研究の施設なんかじゃない。神崎所長は画面の向こうに呼び出した存在に本物の肉体を与えようとして、
+          すでに何人もの人間を実験に巻き込んでいる。
+        </p>
+        <p>
+          桐生副所長が「自己都合退職」になったのも嘘だ。消された記録を辿って地下の隔離区画を調べたとき、
+          すべてが繋がってしまった。私が作った端末管理の理論も、引き継ぎという形で体よく利用されただけだった。
+        </p>
+        <p>
+          さっきから監視カメラの向きが変わり、この端末の通信も外部から遮断され始めている。
+          もうドアの外に足音が聞こえる。次に生体触媒として連れ去られるのは、きっと私だ。
+        </p>
+        <p>
+          神崎は失敗しても止まらない。すでに最終実験のプログラムを組み上げ、強制実行する準備を終えている。
+          どうかこの記録と実行ログを証拠にして、すべてを止めてほしい。
+        </p>
+      </div>
+
+      <div class="next-log-box">
+        関連参照ログ：<br>
+        <a href="crash.html" id="crashLink">最終実験実行プログラム実行ログ を開く →</a>
+      </div>
+
+      <a class="back-link" href="search.html"
+         onclick="const q = new URLSearchParams(window.location.search).get('fromSearch'); if (q !== null) { window.location.href = 'search.html?q=' + encodeURIComponent(q); return false; }">
+        ← 検索結果に戻る
+      </a>
+
+    </article>
+  </main>
+
+  <footer>
+    © 歴史再現研究所 HISTORY RECONSTRUCTION INSTITUTE
+  </footer>
+
+  <script>
+    const warningModal = document.getElementById("warningModal");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const documentContent = document.getElementById("documentContent");
+    const crashLink = document.getElementById("crashLink");
+
+    const currentParams = new URLSearchParams(window.location.search);
+    const fromSearch = currentParams.get("fromSearch");
+    if (fromSearch !== null) {
+      crashLink.href = "crash.html?fromSearch=" + encodeURIComponent(fromSearch);
+    }
+
+    confirmBtn.addEventListener("click", () => {
+      warningModal.style.display = "none";
+      documentContent.classList.remove("hidden-content");
+    });
+  </script>
+</body>
+</html>
