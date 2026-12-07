@@ -3,226 +3,322 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>内部データベース検索 | 歴史再現研究所 [SECURE_NODE]</title>
+  <meta name="robots" content="noindex, nofollow">
+  <title>資料検索｜歴史再現研究所</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans JP", sans-serif; color: #243247; line-height: 1.9; background: #f8fafc; }
-    a { color: inherit; text-decoration: none; }
+    * {
+      box-sizing: border-box;
+    }
 
-    header { padding: 22px 7%; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-bottom: 1px solid #cbd5e1; background: #ffffff; }
-    .brand { font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
-    .brand span { display: block; font-size: 10px; color: #0284c7; letter-spacing: .12em; font-weight: 400; }
-    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 0; }
-    nav { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 12px; color: #334155; align-items: center; }
-    nav a:hover { color: #0284c7; }
+    body {
+      margin: 0;
+      background: #f4f6f9;
+      color: #263449;
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN",
+        Meiryo, sans-serif;
+      line-height: 1.9;
+    }
 
-    .header-search { display: flex; width: min(100%, 340px); gap: 6px; background: #f1f5f9; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; }
-    .header-search input { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid #94a3b8; background: #ffffff; color: #0f172a; font-size: 12px; border-radius: 2px; }
-    .header-search input:focus { outline: 1px solid #0284c7; }
-    .header-search button { padding: 6px 14px; border: 0; background: #0284c7; color: white; font-size: 12px; cursor: pointer; border-radius: 2px; font-weight: 600; }
-    .header-search button:hover { background: #0369a1; }
+    header {
+      background: #172b49;
+      color: white;
+      padding: 22px 7%;
+    }
 
-    main { max-width: 960px; margin: 0 auto; padding: 54px 7% 90px; }
-    .eyebrow { color: #0369a1; font-size: 12px; letter-spacing: .16em; font-weight: 600; }
-    h1 { color: #0f172a; font-size: 28px; margin: 8px 0 16px; }
-    .lead { color: #475569; font-size: 14px; margin: 0 0 28px; }
+    .site-name {
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+    }
 
-    .search-panel { background: #ffffff; border: 1px solid #cbd5e1; padding: 22px 24px; margin-bottom: 28px; }
-    .main-search-form { display: flex; gap: 10px; }
-    .main-search-form input { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid #94a3b8; background: #ffffff; color: #0f172a; font-size: 14px; border-radius: 2px; }
-    .main-search-form input:focus { outline: 1px solid #0284c7; }
-    .main-search-form button { padding: 10px 22px; border: 0; background: #0284c7; color: #ffffff; font-size: 14px; font-weight: 600; border-radius: 2px; cursor: pointer; white-space: nowrap; }
-    .main-search-form button:hover { background: #0369a1; }
+    .site-subtitle {
+      font-size: 11px;
+      color: #c6d1e0;
+      letter-spacing: 0.12em;
+    }
 
-    .status-bar { font-size: 13px; color: #475569; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #cbd5e1; }
-    .result-list { display: flex; flex-direction: column; gap: 16px; }
-    .result-card { background: #ffffff; border: 1px solid #cbd5e1; padding: 20px 24px; }
-    .result-title { font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 8px; }
-    .result-title a:hover { text-decoration: underline; color: #0284c7; }
-    .result-desc { font-size: 14px; color: #334155; margin: 0; }
+    main {
+      max-width: 850px;
+      margin: 38px auto;
+      padding: 0 20px;
+    }
 
-    .empty-box { background: #ffffff; border: 1px solid #cbd5e1; padding: 28px; font-size: 14px; color: #475569; }
+    .document {
+      background: #fff;
+      border: 1px solid #d5dce5;
+      padding: 34px;
+      box-shadow: 0 4px 18px rgba(20, 40, 70, 0.05);
+    }
 
-    footer { background: #0f172a; color: #94a3b8; font-size: 12px; text-align: center; }
-    .footer-main { padding: 34px 7% 24px; }
-    footer .brand { color: #ffffff; }
-    footer .brand span { color: #38bdf8; }
-    footer p { margin: 12px 0; }
-    .fiction-notice { padding: 14px 20px; background: #020617; color: #64748b; font-size: 11px; line-height: 1.8; }
+    .document-label {
+      color: #60738d;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+    }
 
-    @media (max-width: 760px) {
-      header { align-items: flex-start; flex-direction: column; }
-      .header-right { align-items: flex-start; width: 100%; }
-      .header-search { width: 100%; }
-      .main-search-form { flex-direction: column; }
+    h1 {
+      font-size: 25px;
+      color: #172b49;
+      border-bottom: 2px solid #172b49;
+      padding-bottom: 13px;
+      margin-top: 8px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 14px;
+      border: 1px solid #b8c4d4;
+      background: #fff;
+      color: #263449;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #172b49;
+    }
+
+    .search-btn {
+      padding: 11px 22px;
+      font-size: 14px;
+      background: #172b49;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .search-btn:hover {
+      opacity: 0.88;
+    }
+
+    .search-note {
+      font-size: 12.5px;
+      color: #526d91;
+      margin-bottom: 18px;
+    }
+
+    .result-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-card {
+      border: 1px solid #dce2e9;
+      background: #f9fbfd;
+      padding: 16px 18px;
+    }
+
+    .result-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .result-title a {
+      color: #284b78;
+      text-decoration: none;
+      border-bottom: 1px solid #284b78;
+    }
+
+    .result-title a:hover {
+      opacity: 0.7;
+    }
+
+    .result-meta {
+      font-size: 12px;
+      color: #60738d;
+    }
+
+    .empty-msg {
+      border: 1px solid #dce2e9;
+      background: #f8fafc;
+      padding: 16px 18px;
+      font-size: 13.5px;
+      color: #4a5a70;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #7c8999;
+      font-size: 11px;
+    }
+
+    @media (max-width: 600px) {
+      .document {
+        padding: 22px 17px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+
+      .search-box {
+        flex-direction: column;
+      }
+
+      .search-btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
+
 <body>
   <header>
-    <a class="brand" href="index-re.html">歴史再現研究所<span>HISTORICAL RECONSTRUCTION INSTITUTE [SECURE_NODE]</span></a>
-    <div class="header-right">
-      <nav>
-        <a href="index-re.html">トップ</a>
-        <a href="about-re.html">研究所について</a>
-        <a href="director-re.html">所長挨拶</a>
-        <a href="research-re.html">研究・技術</a>
-        <a href="achievements-re.html">研究実績</a>
-      </nav>
-      <form class="header-search" action="search.html" method="get" id="header-search-form">
-        <input type="search" name="q" id="header-search-input" placeholder="内部データベース検索コードを入力…" aria-label="ヘッダー検索" required>
-        <button type="submit">検索</button>
-      </form>
+    <div class="site-name">歴史再現研究所</div>
+    <div class="site-subtitle">
+      HISTORY RECONSTRUCTION INSTITUTE
     </div>
   </header>
 
   <main>
-    <div class="eyebrow">INTERNAL DATABASE // EXACT KEYWORD SEARCH</div>
-    <h1>内部データベース検索</h1>
-    <p class="lead">指定されたキーワードと完全一致するレコードのみを表示します。</p>
+    <article class="document">
 
-    <section class="search-panel">
-      <form class="main-search-form" action="search.html" method="get" id="main-search-form">
-        <input type="search" name="q" id="main-search-input" placeholder="検索キーワードを入力…" aria-label="検索キーワード" required>
-        <button type="submit">検索</button>
+      <div class="document-label">
+        ARCHIVE SEARCH TERMINAL
+      </div>
+
+      <h1>資料検索</h1>
+
+      <div class="search-note">
+        指定キーワードとの1単語完全一致でのみ検索結果を表示します。
+      </div>
+
+      <form class="search-box" id="searchForm">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="キーワードを入力"
+          autocomplete="off"
+        >
+        <button type="submit" class="search-btn">検索</button>
       </form>
-    </section>
 
-    <div class="status-bar" id="status-bar">検索キーワードを入力してください。</div>
-    <div class="result-list" id="result-list"></div>
+      <div id="resultArea" class="result-list"></div>
+
+    </article>
   </main>
 
   <footer>
-    <div class="footer-main">
-      <div class="brand">歴史再現研究所<span>HISTORICAL RECONSTRUCTION INSTITUTE</span></div>
-      <p>歴史資料の分析と人物モデルの研究を通じて、新たな理解を目指します。</p>
-      <p>© Historical Reconstruction Institute</p>
-    </div>
-    <div class="fiction-notice">当サイトはフィクションです。掲載されている人物・団体・研究内容は創作であり、実在のものとは関係ありません。</div>
+    © 歴史再現研究所 HISTORY RECONSTRUCTION INSTITUTE
   </footer>
 
   <script>
-    (function() {
-      const STORAGE_KEY = 'hri_last_search_query';
+    const EXACT_MATCH_INDEX = [
+      {
+        keyword: "神崎史郎",
+        title: "研究者記録：神崎史郎",
+        url: "kanzaki.html",
+        category: "人物記録"
+      },
+      {
+        keyword: "備忘録",
+        title: "備忘録1",
+        url: "memo-1.html",
+        category: "手記・備忘記録"
+      },
+      {
+        keyword: "肉体錬成",
+        title: "肉体錬成における有機構造体の生成と精神定着理論",
+        url: "theory-02.html",
+        category: "理論・錬成記録"
+      },
+      {
+        keyword: "精神定着",
+        title: "精神定着におけるデータ波形および位相の同期理論",
+        url: "theory1.html",
+        category: "理論・同期記録"
+      },
+      {
+        keyword: "人工肉体培養",
+        title: "人工肉体培養失敗記録",
+        url: "-failure.html",
+        category: "培養・実験記録"
+      },
+      {
+        keyword: "生体触媒",
+        title: "生体触媒介入による緊急定着シミュレーション",
+        url: "bio-test.html",
+        category: "介入・実験記録"
+      }
+    ];
 
-      const RECORDS = [
-        {
-          title: '研究員ファイル：神崎史郎',
-          url: 'record-kanzaki.html',
-          desc: '歴史再現研究所 所長。史料構造化および人物モデル・思念体構築研究の中核を担う人物。',
-          keywords: ['神崎史郎']
-        },
-        {
-          title: 'AI対話モデル仕様書：織田信長',
-          url: 'record-nobunaga.html',
-          desc: '思念体モデルとして構築・検証された織田信長プロファイルの記録。',
-          keywords: ['思念体', '思念体構築モデル']
-        },
-        {
-          title: 'AI対話モデル仕様書：豊臣秀吉',
-          url: 'record-hideyosi.html',
-          desc: '思念体モデルとして構築・検証された豊臣秀吉プロファイルの記録。',
-          keywords: ['思念体', '思念体構築モデル']
-        },
-        {
-          title: 'AI対話モデル仕様書：徳川家康',
-          url: 'record-ieyasu.html',
-          desc: '思念体モデルとして構築・検証された徳川家康プロファイルの記録。',
-          keywords: ['思念体', '思念体構築モデル']
-        },
-        {
-          title: '初期召喚シミュレーションにおける波形未検知・失敗事例集',
-          url: 'simulation-error.html',
-          desc: '初期の召喚実験における数百回の不発・エラーログ。',
-          keywords: ['不完全思念体']
-        },
-        {
-          title: '不完全思念体 応答不全個体 記録一覧',
-          url: 'incomplete.html',
-          desc: '応答不全のままサーバー内に捕獲・拘束されている9体（武田信玄・上杉謙信・北条氏康・毛利元就・伊達政宗・島津義弘・長宗我部元親・三好長慶・黒田官兵衛）の波形一覧データ。',
-          keywords: ['不完全思念体']
-        },
-        {
-          title: '研究員・職員人事名簿',
-          url: 'staff-list.html',
-          desc: '研究所の全組織図。',
-          keywords: ['不完全思念体']
-        }
-      ];
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("searchInput");
+    const resultArea = document.getElementById("resultArea");
 
-      const headerForm = document.getElementById('header-search-form');
-      const headerInput = document.getElementById('header-search-input');
-      const mainForm = document.getElementById('main-search-form');
-      const mainInput = document.getElementById('main-search-input');
-      const statusBar = document.getElementById('status-bar');
-      const resultList = document.getElementById('result-list');
+    function renderResults(rawQuery) {
+      const query = rawQuery.trim();
+      resultArea.innerHTML = "";
 
-      function getInitialQuery() {
-        const params = new URLSearchParams(window.location.search);
-        const urlQ = params.get('q');
-        if (urlQ !== null) {
-          return urlQ.trim();
-        }
-        return (sessionStorage.getItem(STORAGE_KEY) || '').trim();
+      if (!query) {
+        resultArea.innerHTML =
+          '<div class="empty-msg">検索キーワードを入力してください。</div>';
+        return;
       }
 
-      function renderResults(query) {
-        headerInput.value = query;
-        mainInput.value = query;
+      const matches = EXACT_MATCH_INDEX.filter(
+        (item) => item.keyword === query
+      );
 
-        if (!query) {
-          statusBar.textContent = '検索キーワードを入力してください。';
-          resultList.innerHTML = '';
-          return;
-        }
-
-        sessionStorage.setItem(STORAGE_KEY, query);
-
-        const matches = RECORDS.filter(function(item) {
-          return item.keywords.includes(query);
-        });
-
-        statusBar.textContent = 'キーワード「' + query + '」の検索結果：' + matches.length + '件';
-
-        if (matches.length === 0) {
-          resultList.innerHTML = '<div class="empty-box">一致するレコードはありません。指定キーワードと完全一致する単語を入力してください。</div>';
-          return;
-        }
-
-        resultList.innerHTML = matches.map(function(item) {
-          return (
-            '<article class="result-card">' +
-              '<h2 class="result-title"><a href="' + item.url + '">' + item.title + '</a></h2>' +
-              '<p class="result-desc">' + item.desc + '</p>' +
-            '</article>'
-          );
-        }).join('');
+      if (matches.length === 0) {
+        resultArea.innerHTML =
+          '<div class="empty-msg">一致する記録は見つかりませんでした。</div>';
+        return;
       }
 
-      function handleSubmit(val) {
-        const trimmed = val.trim();
-        if (!trimmed) return;
-        sessionStorage.setItem(STORAGE_KEY, trimmed);
-        const nextUrl = 'search.html?q=' + encodeURIComponent(trimmed);
-        window.location.href = nextUrl;
-      }
+      matches.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "result-card";
 
-      headerForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        handleSubmit(headerInput.value);
-      });
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "result-title";
 
-      mainForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        handleSubmit(mainInput.value);
-      });
+        const link = document.createElement("a");
+        link.href =
+          item.url + "?fromSearch=" + encodeURIComponent(query);
+        link.textContent = item.title;
 
-      const initialQuery = getInitialQuery();
-      renderResults(initialQuery);
-      window.addEventListener('pageshow', function() {
-        renderResults(getInitialQuery());
+        const metaDiv = document.createElement("div");
+        metaDiv.className = "result-meta";
+        metaDiv.textContent = item.category;
+
+        titleDiv.appendChild(link);
+        card.appendChild(titleDiv);
+        card.appendChild(metaDiv);
+        resultArea.appendChild(card);
       });
-    })();
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      const nextUrl = q
+        ? "search.html?q=" + encodeURIComponent(q)
+        : "search.html";
+      history.replaceState(null, "", nextUrl);
+      renderResults(q);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get("q") || "";
+    input.value = initialQ;
+    if (initialQ) {
+      renderResults(initialQ);
+    }
   </script>
 </body>
 </html>
