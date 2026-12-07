@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>思念体応答ログ・品質管理ガイドライン | 歴史再現研究所 [SECURE_NODE]</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans JP", sans-serif; color: #243247; line-height: 1.9; background: #f8fafc; }
+    a { color: inherit; text-decoration: none; }
+
+    header { padding: 22px 7%; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-bottom: 1px solid #cbd5e1; background: #ffffff; }
+    .brand { font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+    .brand span { display: block; font-size: 10px; color: #0284c7; letter-spacing: .12em; font-weight: 400; }
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 12px; color: #334155; align-items: center; }
+    nav a:hover { color: #0284c7; }
+
+    .header-search { display: flex; width: min(100%, 340px); gap: 6px; background: #f1f5f9; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; }
+    .header-search input { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid #94a3b8; background: #ffffff; color: #0f172a; font-size: 12px; border-radius: 2px; }
+    .header-search input:focus { outline: 1px solid #0284c7; }
+    .header-search button { padding: 6px 14px; border: 0; background: #0284c7; color: white; font-size: 12px; cursor: pointer; border-radius: 2px; font-weight: 600; }
+    .header-search button:hover { background: #0369a1; }
+
+    main { max-width: 920px; margin: 0 auto; padding: 54px 7% 90px; }
+    .eyebrow { color: #0369a1; font-size: 12px; letter-spacing: .16em; font-weight: 600; }
+    h1 { color: #0f172a; font-size: 26px; margin: 8px 0 18px; }
+    .meta { font-size: 12px; color: #64748b; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid #cbd5e1; }
+
+    .doc-body { background: #ffffff; border: 1px solid #cbd5e1; padding: 32px; }
+    .doc-body h2 { font-size: 18px; color: #0f172a; margin: 24px 0 10px; padding-left: 12px; border-left: 3px solid #0284c7; }
+    .doc-body h2:first-child { margin-top: 0; }
+    .doc-body p { margin: 0 0 14px; font-size: 14px; color: #334155; }
+    .doc-body ul { margin: 0 0 16px; padding-left: 20px; font-size: 14px; color: #334155; }
+
+    .caution-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-left: 4px solid #38bdf8;
+    }
+    .caution-title {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: #38bdf8;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .caution-box p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .caution-box p:last-child { margin-bottom: 0; }
+
+    .page-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; font-weight: 600; }
+    .back-link { color: #0284c7; }
+    .back-link:hover { text-decoration: underline; }
+
+    footer { background: #0f172a; color: #94a3b8; font-size: 12px; text-align: center; }
+    .footer-main { padding: 34px 7% 24px; }
+    footer .brand { color: #ffffff; }
+    footer .brand span { color: #38bdf8; }
+    footer p { margin: 12px 0; }
+    .fiction-notice { padding: 14px 20px; background: #020617; color: #64748b; font-size: 11px; line-height: 1.8; }
+
+    @media (max-width: 760px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .header-right { align-items: flex-start; width: 100%; }
+      .header-search { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index-re.html">歴史再現研究所<span>HISTORICAL RECONSTRUCTION INSTITUTE [SECURE_NODE]</span></a>
+    <div class="header-right">
+      <nav>
+        <a href="index-re.html">トップ</a>
+        <a href="about-re.html">研究所について</a>
+        <a href="director-re.html">所長挨拶</a>
+        <a href="research-re.html">研究・技術</a>
+        <a href="achievements-re.html">研究実績</a>
+      </nav>
+      <form class="header-search" action="search.html" method="get" id="site-search-form">
+        <input type="search" name="q" id="search-input" placeholder="内部データベース検索コードを入力…" aria-label="サイト内検索" required>
+        <button type="submit">検索</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">ARCHIVE // QUALITY GUIDELINES</div>
+    <h1>思念体応答ログ・品質管理ガイドライン</h1>
+    <div class="meta">保管区分：神崎史郎関連アーカイブ ／ 種別：業務運用マニュアル・品質管理規定</div>
+
+    <div class="doc-body">
+      <h2>応答ログの確認手順</h2>
+      <p>思念体モデルから出力された応答ログは、セッション単位で自動記録される。担当者は日次点検にて、対象プロファイルの想定文脈から外れる出力や、時系列・事実関係に齟齬がある箇所を確認する。</p>
+
+      <h2>異常応答の報告基準と品質管理</h2>
+      <ul>
+        <li>史料データに存在しない記憶・体験・固有名詞の提示が見られた場合</li>
+        <li>応答のトーンや文脈が急激に変化し、通常の手順で収束しない場合</li>
+        <li>規定外の参照先や未公開領域への言及・連続的な不自然出力が発生した場合</li>
+      </ul>
+      <p>上記に該当するログを確認した際は、該当セッションIDとタイムスタンプを添えて所定の品質管理窓口へ提出すること。</p>
+
+      <div class="caution-box">
+        <span class="caution-title">MANDATORY DIRECTIVE // DO NOT DEVIATE</span>
+        <p>「不自然なテキストを発見した場合は即座に報告し、個人での追跡調査を行わないこと」</p>
+        <p>※該当ログを個人端末へ持ち出さないこと。応答の続きを引き出す追加対話や、ログの深掘り解析を独断で実施してはならない。</p>
+      </div>
+    </div>
+
+    <div class="page-actions">
+      <a class="back-link" href="record-kanzaki.html">← 神崎史郎のページへ戻る</a>
+      <a class="back-link" href="search.html" id="return-to-search">検索結果ページへ戻る</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div class="brand">歴史再現研究所<span>HISTORICAL RECONSTRUCTION INSTITUTE</span></div>
+      <p>歴史資料の分析と人物モデルの研究を通じて、新たな理解を目指します。</p>
+      <p>© Historical Reconstruction Institute</p>
+    </div>
+    <div class="fiction-notice">当サイトはフィクションです。掲載されている人物・団体・研究内容は創作であり、実在のものとは関係ありません。</div>
+  </footer>
+
+  <script>
+    (function() {
+      const STORAGE_KEY = 'hri_last_search_query';
+      const form = document.getElementById('site-search-form');
+      const input = document.getElementById('search-input');
+      const returnLink = document.getElementById('return-to-search');
+
+      function restoreQuery() {
+        const saved = sessionStorage.getItem(STORAGE_KEY) || '';
+        if (saved && !input.value) input.value = saved;
+        if (saved) returnLink.href = 'search.html?q=' + encodeURIComponent(saved);
+      }
+      restoreQuery();
+      window.addEventListener('pageshow', restoreQuery);
+      form.addEventListener('submit', function() {
+        const val = input.value.trim();
+        if (val) sessionStorage.setItem(STORAGE_KEY, val);
+      });
+    })();
+  </script>
+</body>
+</html>
