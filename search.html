@@ -77,7 +77,7 @@
         <a href="research-re.html">研究・技術</a>
         <a href="achievements-re.html">研究実績</a>
       </nav>
-      <form class="header-search" action="search.html" method="get">
+      <form class="header-search" action="search.html" method="get" id="site-search-form">
         <input type="search" name="q" id="search-input" placeholder="内部データベース検索コードを入力…" aria-label="サイト内検索" required>
         <button type="submit">検索</button>
       </form>
@@ -102,13 +102,7 @@
 
   <script>
     (function() {
-      const params = new URLSearchParams(window.location.search);
-      const rawQuery = (params.get('q') || '').trim();
-      const query = rawQuery.toLowerCase();
-
-      document.getElementById('search-input').value = rawQuery;
-      document.getElementById('query-display').textContent = rawQuery || '（未入力）';
-
+      const STORAGE_KEY = 'hri_last_search_query';
       const database = [
         {
           id: "CLASSIFIED // PERSONNEL_RECORD",
@@ -116,7 +110,7 @@
           snippet: "【機密記録】歴史再現研究所 所長 神崎史郎に関する研究経緯および特権領域アクセス履歴。",
           url: "record-kanzaki.html",
           classified: true,
-          keyword: "神崎史郎"
+          keywords: ["神崎史郎"]
         },
         {
           id: "CLASSIFIED // ENTITY_LOG",
@@ -124,7 +118,7 @@
           snippet: "【機密記録】史料データに基づき構築された思念体モデルの対話シミュレーションおよび応答検証ログ。",
           url: "record-nobunaga.html",
           classified: true,
-          keyword: "思念体"
+          keywords: ["思念体", "思念体構築モデル"]
         },
         {
           id: "CLASSIFIED // ENTITY_LOG",
@@ -132,7 +126,7 @@
           snippet: "【機密記録】史料データに基づき構築された思念体モデルの対話シミュレーションおよび応答検証ログ。",
           url: "record-hideyoshi.html",
           classified: true,
-          keyword: "思念体"
+          keywords: ["思念体", "思念体構築モデル"]
         },
         {
           id: "CLASSIFIED // ENTITY_LOG",
@@ -140,37 +134,67 @@
           snippet: "【機密記録】史料データに基づき構築された思念体モデルの対話シミュレーションおよび応答検証ログ。",
           url: "record-ieyasu.html",
           classified: true,
-          keyword: "思念体"
+          keywords: ["思念体", "思念体構築モデル"]
         }
       ];
 
+      const form = document.getElementById('site-search-form');
+      const input = document.getElementById('search-input');
+      const queryDisplay = document.getElementById('query-display');
       const listEl = document.getElementById('result-list');
       const countEl = document.getElementById('result-count');
 
-      if (!query) {
-        countEl.textContent = "検索キーワードを入力してください。";
-        listEl.innerHTML = '<div class="empty-state">上部の検索バーに調査したいキーワードを入力して検索を実行してください。</div>';
-        return;
+      function renderResults() {
+        const params = new URLSearchParams(window.location.search);
+        const paramQuery = (params.get('q') || '').trim();
+        const savedQuery = (sessionStorage.getItem(STORAGE_KEY) || '').trim();
+        const rawQuery = paramQuery || savedQuery;
+        const query = rawQuery.toLowerCase();
+
+        if (paramQuery) {
+          sessionStorage.setItem(STORAGE_KEY, paramQuery);
+        }
+
+        input.value = rawQuery;
+        queryDisplay.textContent = rawQuery || '（未入力）';
+        listEl.innerHTML = '';
+
+        if (!query) {
+          countEl.textContent = "検索キーワードを入力してください。";
+          listEl.innerHTML = '<div class="empty-state">上部の検索バーに調査したいキーワードを入力して検索を実行してください。</div>';
+          return;
+        }
+
+        const hits = database.filter(item =>
+          item.keywords.some(k => k.toLowerCase() === query)
+        );
+        countEl.textContent = `該当件数：${hits.length} 件`;
+
+        if (hits.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">「${rawQuery}」に一致する内部記録・文書は見つかりませんでした。<br><span style="font-size:12px; color:#94a3b8;">別のキーワードで再検索してください。</span></div>`;
+        } else {
+          hits.forEach(item => {
+            const card = document.createElement('article');
+            card.className = 'result-item' + (item.classified ? ' classified' : '');
+            card.innerHTML = `
+              <span class="doc-id">${item.id}</span>
+              <a class="doc-title" href="${item.url}">${item.title}</a>
+              <p class="doc-snippet">${item.snippet}</p>
+            `;
+            listEl.appendChild(card);
+          });
+        }
       }
 
-      const hits = database.filter(item => item.keyword.toLowerCase() === query);
+      renderResults();
+      window.addEventListener('pageshow', renderResults);
 
-      countEl.textContent = `該当件数：${hits.length} 件`;
-
-      if (hits.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">「${rawQuery}」に一致する内部記録・文書は見つかりませんでした。<br><span style="font-size:12px; color:#94a3b8;">別のキーワードで再検索してください。</span></div>`;
-      } else {
-        hits.forEach(item => {
-          const card = document.createElement('article');
-          card.className = 'result-item' + (item.classified ? ' classified' : '');
-          card.innerHTML = `
-            <span class="doc-id">${item.id}</span>
-            <a class="doc-title" href="${item.url}">${item.title}</a>
-            <p class="doc-snippet">${item.snippet}</p>
-          `;
-          listEl.appendChild(card);
-        });
-      }
+      form.addEventListener('submit', function() {
+        const val = input.value.trim();
+        if (val) {
+          sessionStorage.setItem(STORAGE_KEY, val);
+        }
+      });
     })();
   </script>
 </body>
