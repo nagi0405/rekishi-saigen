@@ -111,76 +111,36 @@
 
       const database = [
         {
-          id: "PUBLIC_PAGE // DIRECTOR",
-          title: "所長挨拶 - 過去の選択に向き合うということ",
-          snippet: "歴史再現研究所 所長 神崎史郎からのご挨拶。過去の意思決定の構造を紐解く試みについて。",
-          url: "director-re.html",
-          classified: false,
-          keywords: ["所長", "挨拶", "神崎史郎"]
-        },
-        {
-          id: "PUBLIC_PAGE // ABOUT",
-          title: "研究所について - 設立の背景と理念",
-          snippet: "歴史的史料の解析および人間行動モデルの構築を通じて、過去の事象や人物の判断プロセスを多角的に検証します。",
-          url: "about-re.html",
-          classified: false,
-          keywords: ["研究所", "理念", "設立", "背景", "取り組み"]
-        },
-        {
-          id: "PUBLIC_PAGE // RESEARCH",
-          title: "研究・技術 - 史料テキストの構造化と対話シミュレーション",
-          snippet: "自然言語処理を用いた古文書解析、行動規範のモデル化、対話シミュレーションによる応答検証手法の紹介。",
-          url: "research-re.html",
-          classified: false,
-          keywords: ["研究", "技術", "対話", "シミュレーション", "自然言語", "モデル"]
-        },
-        {
-          id: "PUBLIC_PAGE // ACHIEVEMENTS",
-          title: "研究実績 - 大規模歴史史料テキストデータベース・思念体構築モデル",
-          snippet: "戦国期を中心とした歴史上の人物を対象に構築した基礎検証用の思念体モデルと応答傾向の検証記録。",
-          url: "achievements-re.html",
-          classified: false,
-          keywords: ["実績", "研究実績", "思念体", "戦国", "検証"]
-        },
-        {
-          id: "CLASSIFIED // DOC-35 [MEMO_01]",
-          title: "備忘録1：初期思念体モデルの特異点について",
-          snippet: "【機密記録】対話シミュレーションにおいて、史料に存在しない記憶や感情を訴える個体が発生。特権領域での個別観察を開始する。",
-          url: "doc-memo1.html",
+          id: "CLASSIFIED // DOC-29 [PERSONNEL_RECORD]",
+          title: "資料29：所長・神崎史郎 関連記録",
+          snippet: "【機密記録】歴史再現研究所 所長 神崎史郎に関する研究経緯および特権領域アクセス履歴。",
+          url: "record-kanzaki.html",
           classified: true,
-          keywords: ["備忘録", "備忘録1", "特異点", "思念体", "資料35"]
+          keyword: "神崎史郎"
         },
         {
-          id: "CLASSIFIED // DOC-36 [MEMO_02]",
-          title: "備忘録2：『不適合者』の選別基準と桐生との見解の相違",
-          snippet: "【機密記録】再現率の低い個体は『不適合者』として隔離処理する。副所長の桐生は倫理的懸念を口にしているが、研究の完遂が最優先だ。",
-          url: "doc-memo2.html",
+          id: "CLASSIFIED // DOC-18 [ENTITY_LOG]",
+          title: "資料18：思念体構築モデル 検証記録（織田信長）",
+          snippet: "【機密記録】史料データに基づき構築された思念体モデルの対話シミュレーションおよび応答検証ログ。",
+          url: "record-nobunaga.html",
           classified: true,
-          keywords: ["備忘録", "備忘録2", "不適合者", "桐生", "隔離", "資料36"]
+          keyword: "思念体"
         },
         {
-          id: "CLASSIFIED // DOC-37 [MEMO_03]",
-          title: "備忘録3：最初の証人と人事記録の書き換え",
-          snippet: "【機密記録】桐生は理解者ではなく妨害者となった。彼を最初の証人として深層領域へ接続する。システム上のステータスは『自己都合退職』へ変更済み。",
-          url: "doc-memo3.html",
+          id: "CLASSIFIED // DOC-20 [ENTITY_LOG]",
+          title: "資料20：思念体構築モデル 検証記録（豊臣秀吉）",
+          snippet: "【機密記録】史料データに基づき構築された思念体モデルの対話シミュレーションおよび応答検証ログ。",
+          url: "record-hideyoshi.html",
           classified: true,
-          keywords: ["備忘録", "備忘録3", "桐生", "自己都合退職", "証人", "資料37"]
+          keyword: "思念体"
         },
         {
-          id: "CLASSIFIED // DOC-43 [HANDOVER]",
-          title: "【引き継ぎ】端末管理および特権アカウント管理について",
-          snippet: "【内部通達・アルバイト作成】特権端末の保守およびアカウント引き継ぎに関する手順書。管理者権限の取り扱いに関する注意事項。",
-          url: "doc-43.html",
+          id: "CLASSIFIED // DOC-22 [ENTITY_LOG]",
+          title: "資料22：思念体構築モデル 検証記録（徳川家康）",
+          snippet: "【機密記録】史料データに基づき構築された思念体モデルの対話シミュレーションおよび応答検証ログ。",
+          url: "record-ieyasu.html",
           classified: true,
-          keywords: ["資料43", "引き継ぎ", "端末管理", "特権", "アカウント", "アルバイト", "ヘルプ", "help"]
-        },
-        {
-          id: "RESTRICTED // EMERGENCY_PROTOCOL",
-          title: "【警告】緊急救難信号（HELP）検知ログ",
-          snippet: "【システム警告】特権領域の深層ノードから外部への救難信号パターンを検知。発信元は抹消済み職員IDと一致。",
-          url: "doc-help.html",
-          classified: true,
-          keywords: ["help", "ヘルプ", "警告", "救難", "かんしされている"]
+          keyword: "思念体"
         }
       ];
 
@@ -189,20 +149,16 @@
 
       if (!query) {
         countEl.textContent = "検索キーワードを入力してください。";
-        listEl.innerHTML = '<div class="empty-state">上部の検索バーに調査したいキーワード（人物名、資料番号、用語など）を入力して検索を実行してください。</div>';
+        listEl.innerHTML = '<div class="empty-state">上部の検索バーに調査したいキーワードを入力して検索を実行してください。</div>';
         return;
       }
 
-      const hits = database.filter(item => {
-        return item.title.toLowerCase().includes(query) ||
-               item.snippet.toLowerCase().includes(query) ||
-               item.keywords.some(k => k.toLowerCase().includes(query) || query.includes(k.toLowerCase()));
-      });
+      const hits = database.filter(item => item.keyword.toLowerCase() === query);
 
       countEl.textContent = `該当件数：${hits.length} 件`;
 
       if (hits.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">「${rawQuery}」に一致する内部記録・文書は見つかりませんでした。<br><span style="font-size:12px; color:#94a3b8;">別のキーワード、または資料内の関連語句で再検索してください。</span></div>`;
+        listEl.innerHTML = `<div class="empty-state">「${rawQuery}」に一致する内部記録・文書は見つかりませんでした。<br><span style="font-size:12px; color:#94a3b8;">別のキーワードで再検索してください。</span></div>`;
       } else {
         hits.forEach(item => {
           const card = document.createElement('article');
