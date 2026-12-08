@@ -21,21 +21,77 @@
     }
 
     header {
-      background: #172b49;
-      color: white;
+      background: #fff;
+      color: #243247;
       padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid #e5eaf0;
     }
 
     .site-name {
       font-size: 19px;
       font-weight: bold;
       letter-spacing: 0.08em;
+      color: #102744;
     }
 
     .site-subtitle {
       font-size: 11px;
-      color: #c6d1e0;
+      color: #718096;
       letter-spacing: 0.12em;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .header-search {
+      display: flex;
+      width: min(100%, 340px);
+      gap: 6px;
+      background: #f4f7fb;
+      padding: 6px;
+      border: 1px solid #e1e7ef;
+      border-radius: 4px;
+    }
+
+    .header-search input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 10px;
+      border: 1px solid #d5dfe9;
+      background: #fff;
+      color: #243247;
+      font-size: 12px;
+      border-radius: 2px;
+      font-family: inherit;
+    }
+
+    .header-search input:focus {
+      outline: 1px solid #244f7b;
+    }
+
+    .header-search button {
+      padding: 6px 14px;
+      border: 0;
+      background: #244f7b;
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .header-search button:hover {
+      background: #183957;
     }
 
     main {
@@ -155,6 +211,22 @@
       font-size: 11px;
     }
 
+    @media (max-width: 760px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .header-right {
+        align-items: flex-start;
+        width: 100%;
+      }
+
+      .header-search {
+        width: 100%;
+      }
+    }
+
     @media (max-width: 600px) {
       .document {
         padding: 22px 17px;
@@ -177,9 +249,18 @@
 
 <body>
   <header>
-    <div class="site-name">歴史再現研究所</div>
-    <div class="site-subtitle">
-      HISTORY RECONSTRUCTION INSTITUTE
+    <div>
+      <div class="site-name">歴史再現研究所</div>
+      <div class="site-subtitle">
+        HISTORY RECONSTRUCTION INSTITUTE
+      </div>
+    </div>
+
+    <div class="header-right">
+      <form class="header-search" action="search.html" method="get">
+        <input type="search" name="q" placeholder="サイト内検索" aria-label="サイト内検索" required>
+        <button type="submit">検索</button>
+      </form>
     </div>
   </header>
 
