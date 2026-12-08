@@ -21,9 +21,14 @@
     }
 
     header {
-      padding: 24px 7%;
+      padding: 20px 7%;
       background: #fff;
       border-bottom: 1px solid #dce3eb;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .brand {
@@ -43,11 +48,42 @@
       font-weight: 400;
     }
 
+    .top-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-search input {
+      width: 220px;
+      padding: 8px 12px;
+      font-size: 13px;
+      border: 1px solid #b8c5d4;
+      background: #fff;
+      color: #243449;
+      font-family: inherit;
+    }
+
+    .top-search button {
+      padding: 8px 14px;
+      font-size: 13px;
+      background: #fff;
+      color: #173858;
+      border: 1px solid #173858;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .top-search button:hover {
+      background: #f5f7fa;
+    }
+
     nav {
+      width: 100%;
       display: flex;
       flex-wrap: wrap;
       gap: 10px 18px;
-      margin-top: 18px;
+      margin-top: 6px;
     }
 
     nav a {
@@ -168,6 +204,15 @@
       header {
         padding: 20px 7%;
       }
+
+      .top-search {
+        width: 100%;
+      }
+
+      .top-search input {
+        flex: 1;
+        width: auto;
+      }
     }
   </style>
 </head>
@@ -178,6 +223,11 @@
       歴史再現研究所
       <span>HISTORICAL RECONSTRUCTION INSTITUTE</span>
     </a>
+
+    <form class="top-search" action="search.html" method="get">
+      <input type="text" name="q" placeholder="キーワードを入力" autocomplete="off">
+      <button type="submit">検索</button>
+    </form>
 
     <nav>
       <a href="index.html">トップ</a>
@@ -196,10 +246,8 @@
 
     <section class="document">
       <div class="metadata">
-        <p><strong>資料番号：</strong>OR-001</p>
         <p><strong>対象思念体：</strong>ODA-NOBUNAGA</p>
         <p><strong>検証項目：</strong>応答の再現性</p>
-        <p><strong>記録区分：</strong>内部検証資料</p>
       </div>
 
       <h2>1. 検証概要</h2>
