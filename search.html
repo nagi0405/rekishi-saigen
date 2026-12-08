@@ -121,49 +121,21 @@
       margin-top: 8px;
     }
 
-    .search-box {
-      display: flex;
-      gap: 10px;
-      margin: 24px 0;
-    }
-
-    .search-input {
-      flex: 1;
-      padding: 11px 14px;
-      font-size: 14px;
-      border: 1px solid #b8c4d4;
-      background: #fff;
-      color: #263449;
-      font-family: inherit;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: #172b49;
-    }
-
-    .search-btn {
-      padding: 11px 22px;
-      font-size: 14px;
-      background: #172b49;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .search-btn:hover {
-      opacity: 0.88;
-    }
-
     .search-note {
       font-size: 12.5px;
       color: #526d91;
       margin-bottom: 18px;
     }
 
+    .result-count {
+      font-size: 13px;
+      font-weight: bold;
+      color: #172b49;
+      margin: 18px 0 12px;
+    }
+
     .result-list {
-      margin-top: 16px;
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -235,14 +207,6 @@
       h1 {
         font-size: 21px;
       }
-
-      .search-box {
-        flex-direction: column;
-      }
-
-      .search-btn {
-        width: 100%;
-      }
     }
   </style>
 </head>
@@ -257,8 +221,16 @@
     </div>
 
     <div class="header-right">
-      <form class="header-search" action="search.html" method="get">
-        <input type="search" name="q" placeholder="サイト内検索" aria-label="サイト内検索" required>
+      <form class="header-search" id="searchForm" action="search.html" method="get">
+        <input
+          type="search"
+          id="searchInput"
+          name="q"
+          placeholder="サイト内検索"
+          aria-label="サイト内検索"
+          autocomplete="off"
+          required
+        >
         <button type="submit">検索</button>
       </form>
     </div>
@@ -277,17 +249,7 @@
         指定キーワードとの1単語完全一致でのみ検索結果を表示します。
       </div>
 
-      <form class="search-box" id="searchForm">
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="キーワードを入力"
-          autocomplete="off"
-        >
-        <button type="submit" class="search-btn">検索</button>
-      </form>
-
+      <div id="resultCount" class="result-count"></div>
       <div id="resultArea" class="result-list"></div>
 
     </article>
@@ -447,21 +409,25 @@
 
     const form = document.getElementById("searchForm");
     const input = document.getElementById("searchInput");
+    const resultCount = document.getElementById("resultCount");
     const resultArea = document.getElementById("resultArea");
 
     function renderResults(rawQuery) {
       const query = rawQuery.trim();
+      resultCount.textContent = "";
       resultArea.innerHTML = "";
 
       if (!query) {
         resultArea.innerHTML =
-          '<div class="empty-msg">検索キーワードを入力してください。</div>';
+          '<div class="empty-msg">右上の検索欄からキーワードを入力してください。</div>';
         return;
       }
 
       const matches = EXACT_MATCH_INDEX.filter(
         (item) => item.keyword === query
       );
+
+      resultCount.textContent = "該当件数：" + matches.length + "件";
 
       if (matches.length === 0) {
         resultArea.innerHTML =
